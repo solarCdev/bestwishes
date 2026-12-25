@@ -1,0 +1,412 @@
+@font-face {
+  font-family: Meshed;
+  src: url('../font/MESHEDDISPLAY-REGULAR.TTF') format('truetype');
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  color: #fff5df;
+  background: #08132c;
+  font:
+    16px/1.55 system-ui,
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    sans-serif;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+body,
+main {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+[hidden] {
+  display: none !important;
+}
+canvas,
+#viewport {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+canvas {
+  touch-action: none;
+}
+main:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 43%, transparent 47%, #03041e35 100%);
+}
+h1,
+#hint,
+nav,
+#viewport,
+#failure {
+  position: fixed;
+  z-index: 1;
+  text-align: center;
+}
+h1,
+#hint {
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  text-shadow:
+    0 2px 28px #09091d,
+    0 0 36px #ffdf9947;
+}
+h1 {
+  font:
+    400 clamp(54px, min(15.8vw, 14.5vh), 155px) / 1 Meshed,
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+h1 span {
+  display: block;
+  font-size: 0.385em;
+  letter-spacing: 0.17em;
+  padding-left: 0.17em;
+  margin-top: 0.21em;
+}
+h1.show {
+  animation: title 3.25s ease both;
+}
+@keyframes title {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  17%,
+  76% {
+    opacity: 1;
+  }
+}
+#hint {
+  width: 96%;
+  top: 54%;
+  font-size: clamp(13px, 2vw, 15px);
+  transition: opacity 0.5s;
+  text-shadow:
+    0 1px 5px #000,
+    0 0 20px #000;
+}
+#hint.show {
+  opacity: 1;
+}
+nav,
+#send,
+#copy {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  bottom: max(5.6%, calc(env(safe-area-inset-bottom) + 18px));
+}
+nav,
+#copy,
+.actions,
+.meta,
+#colors {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+nav,
+#send,
+form,
+section,
+#notice {
+  animation: appear 0.35s ease both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+nav[hidden] {
+  display: flex !important;
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.25s;
+  visibility: hidden;
+}
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+  outline-offset: 3px;
+}
+button {
+  border: 1px solid #ffebbf69;
+  background: #10193180;
+  border-radius: 99px;
+  font-size: 15px;
+  letter-spacing: 0.025em;
+  min-height: 46px;
+  cursor: pointer;
+  padding: 0 23px;
+  backdrop-filter: blur(14px);
+  transition:
+    background 0.24s,
+    transform 0.2s;
+}
+button:hover {
+  background: #383758a8;
+}
+button:active {
+  transform: scale(0.97);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+nav button {
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#share {
+  width: 50px;
+  padding: 0;
+}
+#viewport {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+#paper {
+  position: relative;
+  width: min(440px, 90vw);
+  height: min(545px, 89%);
+  min-height: 0;
+  color: #392d28;
+  text-align: left;
+}
+form,
+#reader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 4vh, 36px) clamp(18px, 6vw, 36px);
+  pointer-events: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff5dded;
+  scrollbar-width: thin;
+}
+h2 {
+  font:
+    600 23px/1.5 Georgia,
+    'Batang',
+    serif;
+  letter-spacing: -0.045em;
+}
+form p {
+  font-size: 12px;
+  color: #786552;
+  word-break: keep-all;
+  margin: 5px 0 12px;
+}
+textarea,
+input {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  resize: none;
+  padding: 6px 0;
+  min-width: 0;
+}
+textarea {
+  flex: 1;
+  min-height: 88px;
+  line-height: 1.86;
+  background: repeating-linear-gradient(transparent 0 29px, #956a3c25 29px 30px);
+  padding: 0;
+}
+input {
+  flex: 1;
+}
+::placeholder {
+  color: #847460;
+}
+.meta,
+.actions {
+  justify-content: space-between;
+}
+.meta {
+  padding: 8px 0;
+  border-bottom: 1px solid #a57e5733;
+}
+small,
+#report {
+  color: #796751;
+  font-size: 13px;
+}
+#paper button {
+  backdrop-filter: none;
+  background: transparent;
+  border: 0;
+  padding: 0 9px;
+}
+#paper .primary {
+  background: #302e40;
+  color: #fff7e9;
+  padding: 0 21px;
+}
+#paper .primary:hover {
+  background: #484356;
+}
+#colors {
+  gap: 0;
+  margin: 12px 0;
+  justify-content: space-between;
+}
+#colors button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+#colors button:before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  background: var(--color);
+  box-shadow: inset 0 0 0 1px #583c2a20;
+  border-radius: 50%;
+}
+#colors [aria-pressed='true']:before {
+  outline: 1.5px solid #635342;
+  outline-offset: 4px;
+}
+#error {
+  color: #a03830;
+  margin: 0 0 4px;
+}
+#error:empty {
+  display: none;
+}
+.star {
+  text-align: center;
+  font-size: 24px;
+  color: #b9803b;
+}
+#content {
+  flex: 1;
+  min-height: 80px;
+  overflow: auto;
+  margin: 18px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  line-height: 1.95;
+}
+#author {
+  text-align: right;
+  overflow-wrap: anywhere;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+#send,
+#copy,
+#notice {
+  position: absolute;
+}
+#send p {
+  margin-bottom: 18px;
+  text-shadow: 0 1px 8px #08132c;
+}
+#send button,
+#copy {
+  pointer-events: auto;
+}
+#release {
+  background: #fff1d7;
+  color: #272541;
+}
+#notice,
+#copy {
+  padding: 12px 18px;
+  font-size: 14px;
+  background: #10172ef2;
+  border-radius: 18px;
+  max-width: 90%;
+  top: 7%;
+  bottom: auto;
+}
+#notice {
+  white-space: pre-line;
+  word-break: keep-all;
+}
+#failure {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0a1435ea;
+  padding: 24px;
+  word-break: keep-all;
+}
+@media (max-height: 520px) {
+  #paper {
+    height: 96%;
+  }
+  form,
+  #reader {
+    padding: 12px 18px;
+  }
+  #colors,
+  .meta,
+  form p {
+    margin: 0;
+    padding: 2px;
+  }
+  #send {
+    bottom: 4%;
+  }
+  #send p {
+    margin-bottom: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+  form,
+  section,
+  nav {
+    animation: none !important;
+  }
+}

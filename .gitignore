@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.vercel/
+supabase/.temp/
+.artifacts/
+*.log
+font/*
+!font/MESHEDDISPLAY-REGULAR.TTF
+!font/*LICENSE*
+!font/*.txt
