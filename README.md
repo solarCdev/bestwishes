@@ -24,7 +24,13 @@ npm run preview
 | 변수 | 용도 |
 | --- | --- |
 | `VITE_SUPABASE_URL` | 프로젝트의 공개 URL. 끝에 슬래시를 붙이지 않습니다. |
-| `VITE_SITE_URL` | 선택 사항. 공유할 대표 주소입니다. 생략하면 현재 사이트의 루트 주소를 씁니다. |
+| `VITE_SITE_URL` | 개발 서버에서 공유할 주소입니다. 생략하면 현재 사이트의 루트 주소를 씁니다. 빌드한 사이트에서는 항상 canonical 주소를 공유합니다. |
+
+## 검색과 링크 공유
+
+대표 주소는 https://best-wishes-2027.vercel.app/ 입니다. 도메인을 바꿀 때는 `index.html`의 canonical, Open Graph, Twitter 카드, JSON-LD와 `public/robots.txt`, `public/sitemap.xml`의 주소를 함께 수정합니다. Vercel Preview 빌드는 색인을 차단합니다.
+
+공유 이미지는 `public/best-wishes-2027.jpg`입니다. 새 이미지로 교체할 때 파일명을 변경하고 OG와 Twitter 이미지 주소를 함께 갱신하면 기존 미리보기 캐시와 구분할 수 있습니다.
 
 오프닝에는 제공된 `font/MESHEDDISPLAY-REGULAR.TTF`를 변환 없이 사용합니다. Vite가 preload와 CSS 주소를 같은 빌드 파일로 연결합니다. 파일을 교체하면 `index.html`과 `src/style.css`를 함께 수정하세요. 별도 라이선스 문서는 제공되지 않았습니다. 재배포 시 서체의 웹 사용 및 재배포 조건을 확인하고 관련 문서를 함께 보관하세요.
 

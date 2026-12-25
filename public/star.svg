@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#091632"/><path d="M16 2Q17 15 30 16Q17 17 16 30Q15 17 2 16Q15 15 16 2" fill="#ffc275"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 32 32">
+  <defs>
+    <radialGradient id="night">
+      <stop stop-color="#664567"/>
+      <stop offset="1" stop-color="#091328"/>
+    </radialGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#ffa448"/>
+      <stop offset=".55" stop-color="#fff4c6"/>
+      <stop offset="1" stop-color="#ffc275"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="url(#night)"/>
+  <path d="M16 2Q17.5 14.5 30 16Q17.5 17.5 16 30Q14.5 17.5 2 16Q14.5 14.5 16 2" fill="url(#light)"/>
+  <circle cx="24" cy="7" r="1.4" fill="#ffbf70"/>
+  <circle cx="7" cy="23" r="1" fill="#fff4c6"/>
+</svg>

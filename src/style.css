@@ -41,6 +41,19 @@ canvas,
 canvas {
   touch-action: none;
 }
+#about {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+noscript {
+  position: relative;
+  display: block;
+  padding: 2rem;
+  text-align: center;
+}
 main:after {
   content: '';
   position: absolute;

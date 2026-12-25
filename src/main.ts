@@ -231,10 +231,11 @@ function back() {
 }
 for (const id of ['close', 'cancel', 'edit', 'continue']) el(id).onclick = back
 el('share').onclick = async () => {
-  const url = import.meta.env.VITE_SITE_URL || location.origin + '/'
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!
+  const url = import.meta.env.PROD ? canonical.href : import.meta.env.VITE_SITE_URL || location.origin + '/'
   if (navigator.share) {
     try {
-      await navigator.share({ title: document.title, url })
+      await navigator.share({ title: 'Best Wishes for 2027', url })
       return
     } catch (e) {
       if ((e as Error).name === 'AbortError') return
@@ -464,6 +465,6 @@ try {
 } catch (e) {
   console.error(e)
   failure(
-    '밤하늘을 표시할 수 없어요. WebGL 2를 지원하는 브라우저에서 하드웨어 가속을 켜고 다시 열어 주세요.',
+    '종이비행기로 등불을 만나고 새해 소원을 보내는 작품입니다. 밤하늘을 표시할 수 없어요. WebGL 2를 지원하는 브라우저에서 하드웨어 가속을 켜고 다시 열어 주세요.',
   )
 }

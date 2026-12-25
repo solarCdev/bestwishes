@@ -1,0 +1,14 @@
+{
+  "name": "Best Wishes for 2027",
+  "short_name": "Best Wishes",
+  "description": "등불로 가득한 밤하늘을 여행하며 누군가의 소원을 만나보세요. 새해 소원도 고이 접어 날려보세요.",
+  "lang": "ko-KR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08132c",
+  "theme_color": "#091328",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
