@@ -2,6 +2,7 @@ import './style.css'
 import { World, type Mode } from './world'
 import { palette, type Hue, type Lantern } from './lanterns'
 import { request, remember, stored, type Wish } from './api'
+import { setupFullscreen } from './fullscreen'
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 const canvas = el<HTMLCanvasElement>('sky')
@@ -435,6 +436,7 @@ function failure(text: string) {
 }
 try {
   world = new World(canvas, el('paper'))
+  setupFullscreen(el<HTMLButtonElement>('fullscreen'), tell)
   resize()
   change('fly')
   window.addEventListener('resize', () => {

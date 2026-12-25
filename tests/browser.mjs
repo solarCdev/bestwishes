@@ -60,9 +60,29 @@ async function run(mobile) {
       },
     })
   })
+  if (mobile) {
+    await page.addInitScript(() => {
+      Object.defineProperty(document, 'fullscreenEnabled', { value: false })
+    })
+  }
   await page.goto(server.resolvedUrls.local[0])
   await page.waitForSelector('h1.show')
   assert.equal(calls.length, 0)
+  const toggle = page.locator('#fullscreen')
+  if (mobile) {
+    assert.equal(await toggle.isVisible(), false)
+  } else {
+    await toggle.click()
+    await page.waitForSelector('#fullscreen[aria-label="전체화면 종료"]')
+    assert.ok(await page.evaluate(() => document.fullscreenElement === document.documentElement))
+    await toggle.click()
+    await page.waitForSelector('#fullscreen[aria-label="전체화면"]')
+    assert.ok(await page.evaluate(() => !document.fullscreenElement))
+    await toggle.click()
+    await page.waitForSelector('#fullscreen[aria-label="전체화면 종료"]')
+    await page.evaluate(() => document.exitFullscreen())
+    await page.waitForSelector('#fullscreen[aria-label="전체화면"]')
+  }
   await page.locator('#share').evaluate((b) => b.click())
   assert.equal(await page.evaluate(() => window.shared), server.resolvedUrls.local[0])
   const clickLantern = async () => {
